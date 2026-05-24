@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+import sqlite3
 
 from llmkg.config import Config, PathsConfig
 from llmkg.indexer import MemoryIndexer
@@ -41,6 +42,7 @@ def cfg(tmp_path: Path) -> Config:
 
 
 def test_graph_search_finds_connected_memory(cfg: Config):
+    cfg.retrieval.min_rrf_score = 0.015
     with patch("llmkg.indexer.EmbeddingClient", FakeEmbedder):
         indexer = MemoryIndexer(cfg)
         sensor = indexer.index(
@@ -94,5 +96,9 @@ def test_importance_weighting_prefers_higher_importance(cfg: Config):
         SearchHit(memory_id=low.memory_id, score=1.0, md_path=low.md_path, title="low"),
         SearchHit(memory_id=high.memory_id, score=1.0, md_path=high.md_path, title="high"),
     ]
-    weighted = searcher._apply_importance(hits)
+    conn = sqlite3.connect(cfg.paths.db_file)
+    try:
+        weighted = searcher._apply_importance(hits, conn)
+    finally:
+        conn.close()
     assert weighted[0].memory_id == high.memory_id

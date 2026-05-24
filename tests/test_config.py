@@ -24,6 +24,9 @@ def test_save_and_reload(tmp_path):
     cfg.embedding.dim = 768
     cfg.retrieval.time_decay = False
     cfg.retrieval.time_decay_halflife_days = 45
+    cfg.consolidation.model_id = "qwen3-7b"
+    cfg.consolidation.use_claude_cli = True
+    cfg.consolidation.max_transcript_chars = 12345
     cfg.save(toml_path)
 
     cfg2 = Config.load(toml_path)
@@ -31,6 +34,9 @@ def test_save_and_reload(tmp_path):
     assert cfg2.embedding.dim == 768
     assert cfg2.retrieval.time_decay is False
     assert cfg2.retrieval.time_decay_halflife_days == 45
+    assert cfg2.consolidation.model_id == "qwen3-7b"
+    assert cfg2.consolidation.use_claude_cli is True
+    assert cfg2.consolidation.max_transcript_chars == 12345
 
 
 def test_load_valid_toml(tmp_path):
