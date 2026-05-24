@@ -1,0 +1,38 @@
+[
+  {
+    "query": "pH pump dosing",
+    "expected_ids": ["mem_ph_pump_decision"],
+    "not_expected_ids": ["mem_retry_pattern"],
+    "min_recall_at_5": 1.0
+  },
+  {
+    "query": "sensor calibration drift",
+    "expected_ids": ["mem_ec_sensor_learning", "mem_ec_recalibration_solution"],
+    "not_expected_ids": ["mem_retry_pattern"],
+    "min_recall_at_5": 1.0
+  },
+  {
+    "query": "Homebrew Python sqlite-vec",
+    "expected_ids": ["mem_sqlite_vec_python"],
+    "not_expected_ids": ["mem_retry_pattern"],
+    "min_recall_at_5": 1.0
+  },
+  {
+    "query": "database concurrent writes",
+    "expected_ids": ["mem_postgres_decision"],
+    "not_expected_ids": ["mem_retry_pattern"],
+    "min_recall_at_5": 1.0
+  },
+  {
+    "query": "rate limited api retries",
+    "expected_ids": ["mem_retry_pattern"],
+    "not_expected_ids": ["mem_ph_pump_decision"],
+    "min_recall_at_5": 1.0
+  },
+  {
+    "query": "sensor",
+    "expected_ids": ["mem_ec_sensor_learning", "mem_ec_recalibration_solution"],
+    "not_expected_ids": ["mem_retry_pattern"],
+    "min_recall_at_5": 1.0
+  }
+]

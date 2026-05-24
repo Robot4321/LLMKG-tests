@@ -1,0 +1,103 @@
+[
+  {
+    "id": "mem_ph_pump_decision",
+    "title": "Peristaltic pump for pH dosing",
+    "text": "## Decision\nUse peristaltic pump for pH dosing at 30rpm.\nConcurrent dosing stayed stable in soak tests.",
+    "tags": ["pH", "dosing", "pump"],
+    "categories": ["decision"],
+    "session_id": "hydro",
+    "importance": 4,
+    "created_at": "2026-05-01T00:00:00+00:00"
+  },
+  {
+    "id": "mem_ec_sensor_learning",
+    "title": "EC sensor drift",
+    "text": "## Learning\nEC sensor drift increases after 3 months of continuous use.\nMonthly checks catch offset early.",
+    "tags": ["EC", "calibration", "sensor"],
+    "categories": ["learning"],
+    "session_id": "hydro",
+    "importance": 3,
+    "created_at": "2026-05-03T00:00:00+00:00"
+  },
+  {
+    "id": "mem_ec_recalibration_solution",
+    "title": "Monthly EC recalibration",
+    "text": "## Solution\nRecalibrate EC probe monthly to prevent drift in measurements.",
+    "tags": ["EC", "calibration", "maintenance"],
+    "categories": ["solution"],
+    "session_id": "hydro",
+    "importance": 4,
+    "created_at": "2026-05-05T00:00:00+00:00"
+  },
+  {
+    "id": "mem_sqlite_vec_python",
+    "title": "sqlite-vec needs Homebrew Python",
+    "text": "## Solution\nsqlite-vec fails on Xcode Python because sqlite extension loading is unavailable.\nUse Homebrew Python 3.13.",
+    "tags": ["sqlite-vec", "python", "macos"],
+    "categories": ["solution"],
+    "session_id": "llmkg",
+    "importance": 5,
+    "created_at": "2026-05-07T00:00:00+00:00"
+  },
+  {
+    "id": "mem_postgres_decision",
+    "title": "Choose PostgreSQL over SQLite",
+    "text": "## Decision\nChoose PostgreSQL over SQLite for concurrent writes.\nReason: better multi-worker database behavior.",
+    "tags": ["postgres", "sqlite", "database"],
+    "categories": ["decision"],
+    "session_id": "api-server",
+    "importance": 5,
+    "created_at": "2026-05-08T00:00:00+00:00"
+  },
+  {
+    "id": "mem_retry_pattern",
+    "title": "Retry pattern for API rate limits",
+    "text": "## Pattern\nUse exponential retry with jitter for rate-limited API calls.\nFive attempts solved transient failures.",
+    "tags": ["retry", "api", "pattern"],
+    "categories": ["pattern"],
+    "session_id": "infra",
+    "importance": 3,
+    "created_at": "2026-05-09T00:00:00+00:00"
+  },
+  {
+    "id": "mem_old_sqlite_decision",
+    "title": "Old SQLite decision",
+    "text": "## Decision\nKeep SQLite everywhere.\nThis predates concurrency findings.",
+    "tags": ["sqlite", "database", "legacy"],
+    "categories": ["decision"],
+    "session_id": "api-server",
+    "importance": 2,
+    "created_at": "2025-11-01T00:00:00+00:00",
+    "status": "superseded"
+  },
+  {
+    "id": "mem_graph_notes",
+    "title": "Graph traversal notes",
+    "text": "## Learning\nGraph traversal helps retrieve related notes when query wording differs from stored text.",
+    "tags": ["graph", "retrieval", "search"],
+    "categories": ["learning"],
+    "session_id": "llmkg",
+    "importance": 4,
+    "created_at": "2026-05-10T00:00:00+00:00"
+  },
+  {
+    "id": "mem_calibration_pattern",
+    "title": "Two-point calibration",
+    "text": "## Pattern\nAlways calibrate probes at two buffer points before deployment.",
+    "tags": ["calibration", "pattern", "sensor"],
+    "categories": ["pattern"],
+    "session_id": "hydro",
+    "importance": 3,
+    "created_at": "2026-05-11T00:00:00+00:00"
+  },
+  {
+    "id": "mem_sync_future",
+    "title": "Manual rsync sync workaround",
+    "text": "## Learning\nUse rsync plus reindex as temporary sync workflow until peer-to-peer sync ships.",
+    "tags": ["sync", "rsync", "future"],
+    "categories": ["learning"],
+    "session_id": "llmkg",
+    "importance": 2,
+    "created_at": "2026-05-12T00:00:00+00:00"
+  }
+]
